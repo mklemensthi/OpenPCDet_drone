@@ -3,6 +3,7 @@ import argparse
 import datetime
 import glob
 import os
+import numpy as np
 from pathlib import Path
 from test import repeat_eval_ckpt
 
@@ -16,7 +17,13 @@ from pcdet.models import build_network, model_fn_decorator
 from pcdet.utils import common_utils
 from train_utils.optimization import build_optimizer, build_scheduler
 from train_utils.train_utils import train_model
-
+torch.serialization.add_safe_globals([np.dtype])
+torch.serialization.add_safe_globals([
+    np.dtypes.Float64DType,
+    np.dtypes.Float32DType,
+    np.core.multiarray.scalar,
+    np.ndarray
+])
 
 def parse_config():
     parser = argparse.ArgumentParser(description='arg parser')

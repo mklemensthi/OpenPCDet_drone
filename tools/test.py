@@ -16,7 +16,13 @@ from pcdet.config import cfg, cfg_from_list, cfg_from_yaml_file, log_config_to_f
 from pcdet.datasets import build_dataloader
 from pcdet.models import build_network
 from pcdet.utils import common_utils
-
+torch.serialization.add_safe_globals([np.dtype])
+torch.serialization.add_safe_globals([
+    np.dtypes.Float64DType,
+    np.dtypes.Float32DType,
+    np.core.multiarray.scalar,
+    np.ndarray
+])
 
 def parse_config():
     parser = argparse.ArgumentParser(description='arg parser')

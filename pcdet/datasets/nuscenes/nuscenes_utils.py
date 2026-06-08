@@ -37,6 +37,7 @@ map_name_from_general_to_detection = {
     'movable_object.pushable_pullable': 'ignore',
     'movable_object.debris': 'ignore',
     'static_object.bicycle_rack': 'ignore',
+    'drone': 'drone',
 }
 
 
@@ -151,6 +152,16 @@ cls_attr_dist = {
         'vehicle.parked': 55626,
         'vehicle.stopped': 11097,
     },
+    'drone': {
+        'cycle.with_rider': 0,
+        'cycle.without_rider': 0,
+        'pedestrian.moving': 0,
+        'pedestrian.sitting_lying_down': 0,
+        'pedestrian.standing': 0,
+        'vehicle.moving': 100,
+        'vehicle.parked': 0,
+        'vehicle.stopped': 0,
+    }
 }
 
 
